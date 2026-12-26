@@ -183,10 +183,17 @@ def place_voice_call(to_phone: str, topic: str = "Startup Briefing") -> str:
     status_str = "Simulated Voice Call Dispatched"
     if account_sid and auth_token and from_phone:
         try:
+            trial_pairs = {
+                "+919347249697": "+17372583742",
+                "+917730838447": "+17372508034",
+            }
+            clean_to = to_phone.replace(" ", "").replace("-", "")
+            active_from = trial_pairs.get(clean_to, from_phone)
+
             twiml_url = os.getenv("TWILIO_TWIML_URL", "").strip() or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
             call = client.calls.create(
                 to=to_phone,
-                from_=from_phone,
+                from_=active_from,
                 url=twiml_url
             )
             status_str = f"Live Twilio Call Dispatched (SID: {call.sid})"

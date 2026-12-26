@@ -98,7 +98,8 @@ export function TwilioVoicePanel() {
     setOutboundNotice(null);
 
     try {
-      const res = await fetch('http://localhost:8000/api/twilio/voice/outbound', {
+      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+      const res = await fetch(`${apiBase}/api/twilio/voice/outbound`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -184,16 +185,16 @@ export function TwilioVoicePanel() {
                   onClick={() => handleSelectContact('dhanush')}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     selectedContact === 'dhanush'
-                      ? 'bg-blue-600/15 border-blue-500/40 text-white shadow-md shadow-blue-600/10'
-                      : 'bg-white/[0.02] border-white/5 text-gray-400 hover:bg-white/5'
+                      ? 'bg-blue-600/15 border-blue-500/40 shadow-md shadow-blue-600/10'
+                      : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-white block truncate">Dhanush</span>
-                    <UserCheck className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
+                    <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Dhanush</span>
+                    <UserCheck className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
                   </div>
-                  <span className="text-[10px] text-gray-400 block truncate">+91 9347249697</span>
-                  <span className="text-[9px] text-blue-400/80 font-medium">Founder / CEO</span>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 9347249697</span>
+                  <span className="text-[9px] text-blue-600 font-semibold">Founder / CEO</span>
                 </button>
 
                 <button
@@ -201,16 +202,16 @@ export function TwilioVoicePanel() {
                   onClick={() => handleSelectContact('ajay')}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     selectedContact === 'ajay'
-                      ? 'bg-blue-600/15 border-blue-500/40 text-white shadow-md shadow-blue-600/10'
-                      : 'bg-white/[0.02] border-white/5 text-gray-400 hover:bg-white/5'
+                      ? 'bg-blue-600/15 border-blue-500/40 shadow-md shadow-blue-600/10'
+                      : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-white block truncate">Ajay Kumar</span>
-                    <Coins className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                    <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Ajay Kumar</span>
+                    <Coins className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
                   </div>
-                  <span className="text-[10px] text-gray-400 block truncate">+91 6281837995</span>
-                  <span className="text-[9px] text-emerald-400/80 font-medium">Finance Manager</span>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 6281837995</span>
+                  <span className="text-[9px] text-emerald-600 font-semibold">Finance Manager</span>
                 </button>
 
                 <button
@@ -218,16 +219,16 @@ export function TwilioVoicePanel() {
                   onClick={() => handleSelectContact('rahul')}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     selectedContact === 'rahul'
-                      ? 'bg-blue-600/15 border-blue-500/40 text-white shadow-md shadow-blue-600/10'
-                      : 'bg-white/[0.02] border-white/5 text-gray-400 hover:bg-white/5'
+                      ? 'bg-blue-600/15 border-blue-500/40 shadow-md shadow-blue-600/10'
+                      : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-white block truncate">Rahul Sharma</span>
-                    <ShieldCheck className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                    <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Rahul Sharma</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-purple-500 flex-shrink-0" />
                   </div>
-                  <span className="text-[10px] text-gray-400 block truncate">+91 8886544423</span>
-                  <span className="text-[9px] text-purple-400/80 font-medium">Hiring Manager</span>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 8886544423</span>
+                  <span className="text-[9px] text-purple-600 font-semibold">Hiring Manager</span>
                 </button>
 
                 <button
@@ -235,16 +236,16 @@ export function TwilioVoicePanel() {
                   onClick={() => handleSelectContact('custom')}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     selectedContact === 'custom'
-                      ? 'bg-blue-600/15 border-blue-500/40 text-white shadow-md shadow-blue-600/10'
-                      : 'bg-white/[0.02] border-white/5 text-gray-400 hover:bg-white/5'
+                      ? 'bg-blue-600/15 border-blue-500/40 shadow-md shadow-blue-600/10'
+                      : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-white block truncate">Custom</span>
-                    <Phone className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                    <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Custom</span>
+                    <Phone className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
                   </div>
-                  <span className="text-[10px] text-gray-400 block truncate">Any Number</span>
-                  <span className="text-[9px] text-gray-400/80 font-medium">Direct Dial</span>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>Any Number</span>
+                  <span className="text-[9px] text-gray-500 font-semibold">Direct Dial</span>
                 </button>
               </div>
             </div>
@@ -314,8 +315,13 @@ export function TwilioVoicePanel() {
             </form>
 
             {outboundNotice && (
-              <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 text-blue-300 text-xs leading-relaxed">
-                {outboundNotice}
+              <div 
+                className="outbound-call-notice p-4 rounded-xl text-xs font-semibold leading-relaxed shadow-lg"
+                style={{ backgroundColor: '#ea580c', color: '#ffffff', borderColor: '#f97316' }}
+              >
+                <span style={{ color: '#ffffff' }} className="text-white text-xs font-semibold block">
+                  {outboundNotice}
+                </span>
               </div>
             )}
           </div>

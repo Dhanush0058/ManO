@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DATABASE_URL=sqlite:///./manO.db
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/manO.db:/app/manO.db
+      - ./backend/agent_work:/app/agent_work
+    restart: unless-stopped

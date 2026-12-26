@@ -213,10 +213,18 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
         else:
             twiml_url = settings.twilio_twiml_url or os.getenv("TWILIO_TWIML_URL", "").strip() or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
             
+        # Twilio Trial Mode creates dynamic 1-to-1 pairings between verified recipient numbers and trial caller IDs:
+        trial_pairs = {
+            "+919347249697": "+17372583742",
+            "+917730838447": "+17372508034",
+        }
+        clean_to = payload.to_phone.replace(" ", "").replace("-", "")
+        caller_id = trial_pairs.get(clean_to, settings.twilio_phone_number)
+
         client = Client(settings.twilio_account_sid, settings.twilio_auth_token)
         call = client.calls.create(
             to=payload.to_phone,
-            from_=settings.twilio_phone_number,
+            from_=caller_id,
             url=twiml_url
         )
         
@@ -225,7 +233,7 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
                 agent="Twilio Voice AI",
                 action="outbound_call_dispatched",
                 input=f"Outbound Call to {payload.to_phone}",
-                output=f"Twilio Call SID: {call.sid} | Status: {call.status}",
+                output=f"Twilio Call SID: {call.sid} | Status: {call.status} (From: {caller_id})",
                 status="success",
                 timestamp=utcnow(),
             )
@@ -237,7 +245,7 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
             "call_sid": call.sid,
             "call_status": call.status,
             "to": payload.to_phone,
-            "from": settings.twilio_phone_number
+            "from": caller_id
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Twilio outbound call failed: {str(e)}")

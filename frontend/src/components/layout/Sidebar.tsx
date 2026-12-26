@@ -50,12 +50,12 @@ export function Sidebar({ activeView, setActiveView }: SidebarProps) {
         collapsed ? '-mx-2 px-2 justify-center' : '-mx-3 px-3.5 justify-between'
       }`}>
         {!collapsed && (
-          <span className="text-[16px] font-extrabold text-white tracking-wide font-sans select-none">
+          <span className="text-[18px] font-bold text-white tracking-wide font-serif select-none">
             FounderOS
           </span>
         )}
         {collapsed && (
-          <span className="text-[13px] font-black text-white select-none">
+          <span className="text-[14px] font-bold text-white font-serif select-none">
             FO
           </span>
         )}
