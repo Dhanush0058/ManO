@@ -186,6 +186,7 @@ def place_voice_call(to_phone: str, topic: str = "Startup Briefing") -> str:
             trial_pairs = {
                 "+919347249697": "+17372583742",
                 "+917730838447": "+17372508034",
+                "+919515598007": "+17372508034",
             }
             clean_to = to_phone.replace(" ", "").replace("-", "")
             active_from = trial_pairs.get(clean_to, from_phone)

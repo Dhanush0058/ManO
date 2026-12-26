@@ -26,7 +26,7 @@ interface OutboundCallRecord {
 
 export function TwilioVoicePanel() {
   const [selectedContact, setSelectedContact] = useState<'dhanush' | 'ajay' | 'rahul' | 'custom'>('dhanush');
-  const [outboundPhone, setOutboundPhone] = useState('+919347249697');
+  const [outboundPhone, setOutboundPhone] = useState('+919515598007');
   const [recipientName, setRecipientName] = useState('Dhanush (Founder / CEO)');
   const [outboundTopic, setOutboundTopic] = useState('Startup Runway and Cash Burn Update');
   const [isDialing, setIsDialing] = useState(false);
@@ -40,7 +40,7 @@ export function TwilioVoicePanel() {
       id: 'call-1',
       timestamp: '2 mins ago',
       recipientName: 'Dhanush',
-      toPhone: '+919347249697',
+      toPhone: '+919515598007',
       topic: 'Startup Runway & Burn Briefing',
       status: 'Dispatched (SID: CA33d79f7bd92dc89a3eec6beae76f4e08)',
       callSid: 'CA33d79f7bd92dc89a3eec6beae76f4e08',
@@ -54,7 +54,7 @@ export function TwilioVoicePanel() {
   const handleSelectContact = (key: 'dhanush' | 'ajay' | 'rahul' | 'custom') => {
     setSelectedContact(key);
     if (key === 'dhanush') {
-      setOutboundPhone('+919347249697');
+      setOutboundPhone('+919515598007');
       setRecipientName('Dhanush (Founder / CEO)');
     } else if (key === 'ajay') {
       setOutboundPhone('+916281837995');
@@ -154,7 +154,7 @@ export function TwilioVoicePanel() {
           <div className="flex items-center gap-3">
             <div className="text-right">
               <span className="text-[10px] text-gray-500 block uppercase font-bold tracking-wider">Caller Line</span>
-              <span className="text-xs font-semibold text-blue-400 font-mono">+1 (737) 258-3742</span>
+              <span className="text-xs font-semibold text-blue-400 font-mono">+1 (737) 250-8034</span>
             </div>
           </div>
         </div>
@@ -193,7 +193,7 @@ export function TwilioVoicePanel() {
                     <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Dhanush</span>
                     <UserCheck className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
                   </div>
-                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 9347249697</span>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 9515598007</span>
                   <span className="text-[9px] text-blue-600 font-semibold">Founder / CEO</span>
                 </button>
 
@@ -366,7 +366,7 @@ export function TwilioVoicePanel() {
                 <span>Twilio Outbound Verification</span>
               </div>
               <p className="text-[11px] text-gray-400 leading-relaxed">
-                Twilio dials from <span className="text-white font-mono">+1 (737) 258-3742</span> directly to your phone. Ensure verified caller ID status on trial numbers.
+                Twilio dials from <span className="text-white font-mono">+1 (737) 250-8034</span> directly to your phone. Ensure verified caller ID status on trial numbers.
               </p>
             </div>
           </div>
