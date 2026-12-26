@@ -191,7 +191,7 @@ def place_voice_call(to_phone: str, topic: str = "Startup Briefing") -> str:
             clean_to = to_phone.replace(" ", "").replace("-", "")
             active_from = trial_pairs.get(clean_to, from_phone)
 
-            twiml_url = os.getenv("TWILIO_TWIML_URL", "").strip() or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
+            twiml_url = os.getenv("TWILIO_TWIML_URL", "").strip() or "https://demo.twilio.com/docs/voice.xml"
             call = client.calls.create(
                 to=to_phone,
                 from_=active_from,

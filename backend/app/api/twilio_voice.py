@@ -236,7 +236,7 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
             twiml_url = (
                 settings.twilio_twiml_url
                 or os.getenv("TWILIO_TWIML_URL", "").strip()
-                or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
+                or "https://demo.twilio.com/docs/voice.xml"
             )
 
         call = client.calls.create(
