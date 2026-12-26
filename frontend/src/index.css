@@ -60,13 +60,24 @@ aside p,
 
 aside button,
 .bg-\[\#030307\]\/95 button {
-  color: #C7B8AE !important;
+  color: #D6C7BD !important;
   transition: all 0.15s ease;
+}
+
+aside button svg,
+.bg-\[\#030307\]\/95 button svg {
+  color: #E2D4CA !important;
+  transition: color 0.15s ease;
 }
 
 aside button:hover,
 .bg-\[\#030307\]\/95 button:hover {
   background-color: rgba(251, 146, 60, 0.16) !important;
+  color: #FDBA74 !important;
+}
+
+aside button:hover svg,
+.bg-\[\#030307\]\/95 button:hover svg {
   color: #FDBA74 !important;
 }
 
