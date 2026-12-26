@@ -236,28 +236,6 @@ export function Dashboard() {
               ManO Workspace
             </span>
           </div>
-
-          <div className="flex items-center gap-3">
-            {/* Mode Badge Selector */}
-            <div className="flex items-center bg-white/5 border border-white/5 rounded-lg p-0.5">
-              <button
-                onClick={() => handleToggleMode('demo')}
-                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded transition-colors ${
-                  aiMode === 'demo' ? 'bg-yellow-500/20 text-yellow-400' : 'text-gray-500 hover:text-gray-300'
-                }`}
-              >
-                Simulation
-              </button>
-              <button
-                onClick={() => handleToggleMode('live')}
-                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded transition-colors ${
-                  aiMode === 'live' ? 'bg-emerald-500/20 text-emerald-400' : 'text-gray-500 hover:text-gray-300'
-                }`}
-              >
-                Live AI
-              </button>
-            </div>
-          </div>
         </header>
 
         {/* Dynamic View Body */}
