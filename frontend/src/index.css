@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F4EFE6;       /* Warm Ivory / Champagne Canvas */
-  --foreground: #0F172A;       /* Midnight Navy Typography */
-  --sidebar: #0F172A;          /* Midnight Navy Sidebar */
-  --sidebar-slate: #263A53;    /* Slate Navy Surface */
+  --background: #F4F1E8;       /* Warm Ivory Canvas */
+  --foreground: #162B20;       /* Deep Forest Ink Typography */
+  --sidebar: #1B3B2B;          /* Deep Forest Green Sidebar */
+  --sidebar-slate: #2E5E48;    /* Pine / Sage Green Surface */
   --card-bg: #FFFFFF;          /* Pure White Workspace Card */
-  --widget-bg: #F8F4EC;        /* Warm Ivory for Widgets & Inner Cards */
-  --accent: #C8964A;           /* Champagne Gold Accent */
-  --accent-hover: #B38137;     /* Deeper Champagne Hover */
-  --accent-soft: #F3E5CE;      /* Soft Champagne Highlight */
-  --accent-text: #8A5E1A;      /* Readable Champagne-Bronze Text */
-  --border: #E5DEC9;           /* Warm Champagne-Ivory Border */
-  --muted: #64748B;            /* Slate Muted Text */
+  --widget-bg: #F7F4EC;        /* Warm Ivory for Widgets & Inner Cards */
+  --accent: #2E5E48;           /* Pine Green Primary Accent */
+  --accent-hover: #234937;     /* Deeper Pine Hover */
+  --accent-gold: #B8A373;      /* Warm Khaki / Sand Gold */
+  --accent-soft: #E9EFEA;      /* Soft Sage-Ivory Highlight */
+  --accent-text: #1B3B2B;      /* Deep Forest Text */
+  --border: #E2DDD0;           /* Warm Ivory-Sand Border */
+  --muted: #5C6B62;            /* Muted Sage-Gray Text */
 }
 
 /* Base Body Styles */
@@ -37,34 +38,34 @@ body {
   color: var(--foreground) !important;
 }
 
-/* Left Sidebar Navigation Container styling (Midnight Navy) */
+/* Left Sidebar Navigation Container styling (Deep Forest Green) */
 aside, 
 .bg-\[\#030307\]\/95,
 .bg-\[\#030408\] {
   background-color: var(--sidebar) !important;
-  border-right: 1px solid #1E293B !important;
+  border-right: 1px solid #264A38 !important;
 }
 
 aside span, 
 aside h3,
 .bg-\[\#030307\]\/95 span,
 .bg-\[\#030307\]\/95 h3 {
-  color: #E2E8F0 !important;
+  color: #E6ECE8 !important;
 }
 
 aside button,
 .bg-\[\#030307\]\/95 button {
-  color: #94A3B8 !important;
+  color: #B4C4BA !important;
   transition: all 0.15s ease;
 }
 
 aside button:hover,
 .bg-\[\#030307\]\/95 button:hover {
-  background-color: rgba(212, 163, 89, 0.14) !important;
-  color: #F3D19C !important;
+  background-color: rgba(184, 163, 115, 0.16) !important;
+  color: #F4F1E8 !important;
 }
 
-/* Selected sidebar items - Slate Navy + Champagne Gold */
+/* Selected sidebar items - Pine Green + Warm Khaki Gold */
 aside button.bg-white\/10,
 aside button.bg-blue-600\/10,
 aside button.bg-indigo-600\/10,
@@ -72,10 +73,10 @@ aside button.bg-indigo-600\/10,
 .bg-\[\#030307\]\/95 button.bg-blue-600\/10,
 .bg-\[\#030307\]\/95 button.bg-indigo-600\/10 {
   background-color: var(--sidebar-slate) !important;
-  color: #F3D19C !important;
+  color: #FFFFFF !important;
   font-weight: 600 !important;
-  border-left: 3px solid #D4A359 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  border-left: 3px solid var(--accent-gold) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
 aside button.bg-white\/10 span,
@@ -91,7 +92,7 @@ aside button.bg-indigo-600\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-white\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-blue-600\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-indigo-600\/10 svg {
-  color: #D4A359 !important;
+  color: #D8C79B !important;
   stroke-width: 2.1px !important;
 }
 
@@ -159,10 +160,10 @@ header span {
   border-color: var(--border) !important;
 }
 
-/* Slate Navy Header for Approvals & Tasks panel */
+/* Pine Green Header for Approvals & Tasks panel */
 .flex-1.flex.flex-col.min-h-0.relative .glass-panel > .bg-\[\#020205\]\/45 {
   background-color: var(--sidebar-slate) !important;
-  border-bottom: 1px solid #1E293B !important;
+  border-bottom: 1px solid #234937 !important;
 }
 
 .flex-1.flex.flex-col.min-h-0.relative .glass-panel > .bg-\[\#020205\]\/45 h2,
@@ -171,38 +172,38 @@ header span {
 }
 
 .flex-1.flex.flex-col.min-h-0.relative .glass-panel > .bg-\[\#020205\]\/45 span {
-  background-color: #D4A359 !important;
-  color: #0F172A !important;
-  border-color: #D4A359 !important;
+  background-color: var(--accent-gold) !important;
+  color: #142B20 !important;
+  border-color: var(--accent-gold) !important;
 }
 
 /* Crisp White KPI Cards inside the Warm Ivory Metrics Strip */
 .flex-1.flex.flex-col.min-h-0.relative .grid.grid-cols-8 .glass-panel {
   background: #FFFFFF !important;
   border: 1px solid var(--border) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 3px rgba(22, 43, 32, 0.04) !important;
 }
 
-/* Clean White Chat Canvas & Midnight Navy Welcome Bot Badge */
+/* Clean White Chat Canvas & Deep Forest Welcome Bot Badge */
 .flex-1.flex.flex-col.min-h-0.relative .bg-\[\#000000\]\/10 {
   background-color: #FFFFFF !important;
 }
 
 .flex-1.flex.flex-col.min-h-0.relative .bg-\[\#0a0c18\] {
   background-color: var(--sidebar) !important;
-  border: 1px solid #D4A359 !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18) !important;
+  border: 1px solid var(--accent-gold) !important;
+  box-shadow: 0 4px 14px rgba(22, 43, 32, 0.18) !important;
 }
 
 .flex-1.flex.flex-col.min-h-0.relative .bg-\[\#0a0c18\] svg {
-  color: #D4A359 !important;
+  color: #D8C79B !important;
 }
 
 .flex-1.flex.flex-col.min-h-0.relative .from-indigo-500.via-blue-500 {
   opacity: 0.25 !important;
-  --tw-gradient-from: #D4A359 !important;
-  --tw-gradient-via: #263A53 !important;
-  --tw-gradient-to: #0F172A !important;
+  --tw-gradient-from: #B8A373 !important;
+  --tw-gradient-via: #2E5E48 !important;
+  --tw-gradient-to: #1B3B2B !important;
 }
 
 /* Approvals & Tasks item boxes overrides */
@@ -355,11 +356,11 @@ button.from-indigo-600:hover {
   border: 1px solid rgba(242, 122, 48, 0.2) !important;
 }
 
-/* Sidebar Full-Bleed Midnight Navy Brand Header Block */
+/* Sidebar Full-Bleed Deep Forest Brand Header Block */
 .sidebar-brand-block {
-  background-color: #0B1120 !important;
-  border-bottom: 1px solid rgba(212, 163, 89, 0.28) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  background-color: #142B20 !important;
+  border-bottom: 1px solid rgba(184, 163, 115, 0.3) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
 .sidebar-brand-block span {
