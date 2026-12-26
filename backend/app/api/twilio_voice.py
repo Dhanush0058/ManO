@@ -208,11 +208,17 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
 
     try:
         # Use the dynamic interactive webhook endpoint for live interactive calling, fallback to static TwiML Bin if webhook url is local/missing
-        if "localhost" not in settings.twilio_webhook_base_url and "127.0.0.1" not in settings.twilio_webhook_base_url:
-            twiml_url = f"{settings.twilio_webhook_base_url}/api/twilio/voice/incoming"
-        else:
-            twiml_url = settings.twilio_twiml_url or os.getenv("TWILIO_TWIML_URL", "").strip() or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
-            
+        use_webhook = False
+        base_url = settings.twilio_webhook_base_url.rstrip("/")
+        if base_url and "localhost" not in base_url and "127.0.0.1" not in base_url:
+            try:
+                import httpx
+                probe = httpx.post(f"{base_url}/api/twilio/voice/incoming", timeout=3.0)
+                if probe.status_code == 200:
+                    use_webhook = True
+            except Exception:
+                use_webhook = False
+
         # Twilio Trial Mode creates dynamic 1-to-1 pairings between verified recipient numbers and trial caller IDs:
         trial_pairs = {
             "+919347249697": "+17372583742",
@@ -223,10 +229,19 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
         caller_id = trial_pairs.get(clean_to, settings.twilio_phone_number)
 
         client = Client(settings.twilio_account_sid, settings.twilio_auth_token)
+        if use_webhook:
+            twiml_url = f"{base_url}/api/twilio/voice/incoming"
+        else:
+            twiml_url = (
+                settings.twilio_twiml_url
+                or os.getenv("TWILIO_TWIML_URL", "").strip()
+                or "https://handler.twilio.com/twiml/EHc96398090a3969120e038fab22b4e16e"
+            )
+
         call = client.calls.create(
             to=payload.to_phone,
             from_=caller_id,
-            url=twiml_url
+            url=twiml_url,
         )
         
         session.add(
