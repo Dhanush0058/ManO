@@ -46,9 +46,16 @@ aside,
 
 aside span, 
 aside h3,
+aside p,
 .bg-\[\#030307\]\/95 span,
-.bg-\[\#030307\]\/95 h3 {
+.bg-\[\#030307\]\/95 h3,
+.bg-\[\#030307\]\/95 p {
   color: #F5EBE4 !important;
+}
+
+.bg-\[\#030307\]\/95 p.text-gray-600 {
+  color: #FDBA74 !important;
+  opacity: 0.9 !important;
 }
 
 aside button,
