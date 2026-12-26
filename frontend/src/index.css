@@ -3,7 +3,7 @@
 :root {
   --background: #FFF6EE;       /* Soft Warm Cream/Light-Orange Canvas */
   --foreground: #1F2937;       /* Clean Slate-Ink Typography */
-  --sidebar: #FFFFFF;          /* Clean White Left Sidebar */
+  --sidebar: #FFEDE0;          /* Distinct Light-Orange Left Sidebar */
   --card-bg: #FFFFFF;          /* Pure White Workspace Card */
   --widget-bg: #FFF9F4;        /* Subtle Light-Orange Tint for Widgets */
   --accent: #FB923C;           /* True Light Orange Accent */
@@ -63,18 +63,18 @@ aside button:hover,
   color: var(--accent-text) !important;
 }
 
-/* Selected sidebar items - Soft Light-Orange Pill */
+/* Selected sidebar items - Crisp White Pill on Light-Orange Sidebar */
 aside button.bg-white\/10,
 aside button.bg-blue-600\/10,
 aside button.bg-indigo-600\/10,
 .bg-\[\#030307\]\/95 button.bg-white\/10,
 .bg-\[\#030307\]\/95 button.bg-blue-600\/10,
 .bg-\[\#030307\]\/95 button.bg-indigo-600\/10 {
-  background-color: var(--accent-soft) !important;
+  background-color: #FFFFFF !important;
   color: var(--accent-text) !important;
   font-weight: 600 !important;
-  border-left: none !important;
-  box-shadow: none !important;
+  border-left: 3px solid var(--accent-hover) !important;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.12) !important;
 }
 
 aside button.bg-white\/10 span,
