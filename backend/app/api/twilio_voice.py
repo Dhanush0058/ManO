@@ -213,9 +213,10 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
         if base_url and "localhost" not in base_url and "127.0.0.1" not in base_url:
             try:
                 import httpx
-                probe = httpx.post(f"{base_url}/api/twilio/voice/incoming", timeout=3.0)
-                if probe.status_code == 200:
-                    use_webhook = True
+                async with httpx.AsyncClient(timeout=3.0) as http_client:
+                    probe = await http_client.post(f"{base_url}/api/twilio/voice/incoming")
+                    if probe.status_code == 200:
+                        use_webhook = True
             except Exception:
                 use_webhook = False
 
