@@ -3,7 +3,7 @@
 :root {
   --background: #FFF6EE;       /* Soft Warm Cream/Light-Orange Canvas */
   --foreground: #1F2937;       /* Clean Slate-Ink Typography */
-  --sidebar: #FFEDE0;          /* Distinct Light-Orange Left Sidebar */
+  --sidebar: #2B211B;          /* Warm Dark Espresso Sidebar (pairs naturally with Orange) */
   --card-bg: #FFFFFF;          /* Pure White Workspace Card */
   --widget-bg: #FFF9F4;        /* Subtle Light-Orange Tint for Widgets */
   --accent: #FB923C;           /* True Light Orange Accent */
@@ -36,51 +36,51 @@ body {
   color: var(--foreground) !important;
 }
 
-/* Left Sidebar Navigation Container styling (Clean White) */
+/* Left Sidebar Navigation Container styling (Warm Dark Espresso) */
 aside, 
 .bg-\[\#030307\]\/95,
 .bg-\[\#030408\] {
   background-color: var(--sidebar) !important;
-  border-right: 1px solid var(--border) !important;
+  border-right: 1px solid #3D2E25 !important;
 }
 
 aside span, 
 aside h3,
 .bg-\[\#030307\]\/95 span,
 .bg-\[\#030307\]\/95 h3 {
-  color: var(--foreground) !important;
+  color: #F5EBE4 !important;
 }
 
 aside button,
 .bg-\[\#030307\]\/95 button {
-  color: var(--muted) !important;
+  color: #C7B8AE !important;
   transition: all 0.15s ease;
 }
 
 aside button:hover,
 .bg-\[\#030307\]\/95 button:hover {
-  background-color: rgba(251, 146, 60, 0.08) !important;
-  color: var(--accent-text) !important;
+  background-color: rgba(251, 146, 60, 0.16) !important;
+  color: #FDBA74 !important;
 }
 
-/* Selected sidebar items - Crisp White Pill on Light-Orange Sidebar */
+/* Selected sidebar items - Warm Light-Orange Glow on Espresso Sidebar */
 aside button.bg-white\/10,
 aside button.bg-blue-600\/10,
 aside button.bg-indigo-600\/10,
 .bg-\[\#030307\]\/95 button.bg-white\/10,
 .bg-\[\#030307\]\/95 button.bg-blue-600\/10,
 .bg-\[\#030307\]\/95 button.bg-indigo-600\/10 {
-  background-color: #FFFFFF !important;
-  color: var(--accent-text) !important;
+  background-color: rgba(251, 146, 60, 0.22) !important;
+  color: #FFFFFF !important;
   font-weight: 600 !important;
-  border-left: 3px solid var(--accent-hover) !important;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.12) !important;
+  border-left: 3px solid var(--accent) !important;
+  box-shadow: 0 2px 8px rgba(20, 12, 8, 0.25) !important;
 }
 
 aside button.bg-white\/10 span,
 aside button.bg-blue-600\/10 span,
 aside button.bg-indigo-600\/10 span {
-  color: var(--accent-text) !important;
+  color: #FFFFFF !important;
   font-weight: 600 !important;
 }
 
@@ -90,7 +90,7 @@ aside button.bg-indigo-600\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-white\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-blue-600\/10 svg,
 .bg-\[\#030307\]\/95 button.bg-indigo-600\/10 svg {
-  color: var(--accent-hover) !important;
+  color: var(--accent) !important;
   stroke-width: 2.1px !important;
 }
 
@@ -354,11 +354,11 @@ button.from-indigo-600:hover {
   border: 1px solid rgba(242, 122, 48, 0.2) !important;
 }
 
-/* Sidebar Full-Bleed Solid Black Brand Header Block */
+/* Sidebar Full-Bleed Warm Espresso Brand Header Block */
 .sidebar-brand-block {
-  background-color: #090a10 !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  background-color: #211813 !important;
+  border-bottom: 1px solid rgba(251, 146, 60, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(20, 12, 8, 0.2) !important;
 }
 
 .sidebar-brand-block span {
