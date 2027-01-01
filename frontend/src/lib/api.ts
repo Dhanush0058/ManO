@@ -180,3 +180,63 @@ export async function triggerSeed(): Promise<{ status: string; message: string }
   const res = await fetch(`${BASE_URL}/api/database/seed`, { method: 'POST' });
   return handle<{ status: string; message: string }>(res);
 }
+
+export interface SapStatus {
+  connected: boolean;
+  mode: string;
+  status_code?: number;
+  sample_partner?: {
+    BusinessPartner?: string;
+    BusinessPartnerFullName?: string;
+    BusinessPartnerCategory?: string;
+  } | null;
+}
+
+export interface SapSyncResult {
+  status: string;
+  sap_document_ref: string;
+  connection: SapStatus;
+  counts: {
+    journal_entries: number;
+    business_partners: number;
+    purchase_orders: number;
+    live_purchase_orders?: number;
+    live_business_partners?: number;
+  };
+  live_sap?: {
+    live_purchase_orders: Array<{
+      PurchaseOrder: string;
+      CompanyCode: string;
+      PurchaseOrderType: string;
+      Supplier: string;
+      Currency: string;
+    }>;
+    live_business_partners: Array<{
+      BusinessPartner: string;
+      FullName: string;
+      Category: string;
+    }>;
+  };
+  sample_payloads: Record<string, unknown[]>;
+}
+
+export async function fetchSapStatus(): Promise<SapStatus> {
+  const res = await fetch(`${BASE_URL}/api/sap/status`);
+  return handle<SapStatus>(res);
+}
+
+export async function triggerSapSync(): Promise<SapSyncResult> {
+  const res = await fetch(`${BASE_URL}/api/sap/sync`, { method: 'POST' });
+  return handle<SapSyncResult>(res);
+}
+
+export interface BiAnalytics {
+  expense_by_category: Array<{ name: string; value: number }>;
+  monthly_cashflow: Array<{ month: string; Revenue: number; Expense: number }>;
+  department_payroll: Array<{ department: string; Payroll: number; Headcount: number }>;
+}
+
+export async function fetchBiAnalytics(): Promise<BiAnalytics> {
+  const res = await fetch(`${BASE_URL}/api/analytics/bi`);
+  return handle<BiAnalytics>(res);
+}

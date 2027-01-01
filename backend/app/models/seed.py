@@ -1,10 +1,11 @@
+import json
 import random
 from datetime import datetime, timedelta, date, timezone
 from sqlalchemy.orm import Session
 from app.models.database import (
     Company, Employee, Candidate, Job, Lead,
     Customer, FinancialTransaction, Document, Task,
-    Approval, AuditLogEntry
+    Approval, AuditLogEntry, MarketingPlan, FinanceMetric, OnboardingRecord
 )
 
 def seed_demo_company(session: Session):
@@ -303,3 +304,116 @@ def seed_demo_company(session: Session):
 
     session.commit()
     print("Database seeding completed successfully!")
+
+
+def seed_portal_defaults(session: Session):
+    """Ensure GrowthX marketing plans and FinEdge finance metrics have initial rows."""
+    if session.query(MarketingPlan).count() == 0:
+        default_plans = [
+            MarketingPlan(
+                title="Short-Form Reels & Creator Blitz",
+                category="SOCIAL MEDIA & CREATORS",
+                timeline="Week 1 - Week 4",
+                status="active",
+                summary="Drive 2.5x organic reach and 1,200+ qualified landing page visits",
+                steps=json.dumps([
+                    "Finalize 8 high-hook reel scripts targeting top buyer pain points",
+                    "Onboard 5 micro-creators for product walkthrough collaborations",
+                    "Track UTM conversions daily and boost top 2 performing reels",
+                ]),
+                created_by="GrowthX Strategist",
+            ),
+            MarketingPlan(
+                title="Full-Funnel Meta & Google Retargeting",
+                category="PAID ADVERTISING",
+                timeline="Week 2 - Week 6",
+                status="in_progress",
+                summary="Lower cost per acquisition by 25% while scaling daily ad spend",
+                steps=json.dumps([
+                    "Audit pixel events and set up server-side conversion tracking",
+                    "Launch 3 creative variants for warm website visitors",
+                    "Shift 40% of budget toward highest-ROAS lookalike audiences",
+                ]),
+                created_by="GrowthX Strategist",
+            ),
+            MarketingPlan(
+                title="FounderOS Live Check",
+                category="SOCIAL MEDIA",
+                timeline="Next 7 Days",
+                status="active",
+                summary="Verify live cross-portal sync between FounderOS Command Center and GrowthX",
+                steps=json.dumps([
+                    "Confirm marketing plan persistence in Supabase",
+                    "Review campaign metrics on GrowthX Live Sync v2",
+                ]),
+                created_by="FounderOS GTM Agent",
+            ),
+        ]
+        session.add_all(default_plans)
+        session.commit()
+
+    if session.query(FinanceMetric).count() == 0:
+        default_metrics = [
+            FinanceMetric(category="FINANCIAL METRICS", title="Cash Balance", value="₹24,28,884", tag="Live FounderOS", details="Primary operating treasury + reserve balance synced from ManO."),
+            FinanceMetric(category="FINANCIAL METRICS", title="Tax Optimized", value="₹2,84,500", tag="FY 2026-27", details="Estimated R&D and SaaS expense tax deductions applied."),
+            FinanceMetric(category="FINANCIAL METRICS", title="Net Monthly Surplus", value="-₹1,13,116", tag="Synced Now", details="Monthly net burn after recurring SaaS revenue inflows."),
+            FinanceMetric(category="BUSINESS METRICS", title="Assets Under Advisory", value="₹2,400 Cr+", tag="Verified", details="Total managed advisory portfolio across active accounts."),
+            FinanceMetric(category="BUSINESS METRICS", title="Active Clients", value="14,500+", tag="Verified", details="Active founder & SME accounts using FinEdge telemetry."),
+            FinanceMetric(category="BUSINESS METRICS", title="Client Retention", value="97.4%", tag="Verified", details="12-month rolling retention across advisory tiers."),
+            FinanceMetric(category="BUSINESS METRICS", title="Bank-Grade Security", value="256-Bit", tag="Verified", details="AES-256 encrypted ledger & audit trail."),
+            FinanceMetric(category="PLAN RATES", title="Starter Plan", value="₹499", tag="per month", details="Core cashflow tracking, burn rate alerts, and monthly exports."),
+            FinanceMetric(category="PLAN RATES", title="Professional Plan", value="₹999", tag="per month", details="Full FounderOS live sync, tax optimization, and multi-entity ledger."),
+        ]
+        session.add_all(default_metrics)
+        session.commit()
+
+    if session.query(OnboardingRecord).count() == 0:
+        default_onboarding = [
+            OnboardingRecord(
+                employee_name="Rahul Sharma",
+                email="rahul.sharma@example.com",
+                role="Frontend React Developer",
+                department="Engineering",
+                joining_date="2026-01-05",
+                status="in_progress",
+                checklist=json.dumps([
+                    {"step": "Offer Letter Signed", "done": True},
+                    {"step": "ID & PAN Verification", "done": True},
+                    {"step": "Payroll & Bank Setup", "done": False},
+                    {"step": "Laptop & GitHub Access", "done": False},
+                ]),
+                created_by="HR Portal",
+            ),
+            OnboardingRecord(
+                employee_name="Ananya Nair",
+                email="ananya.nair@example.com",
+                role="Product Designer",
+                department="Design",
+                joining_date="2026-01-12",
+                status="pending",
+                checklist=json.dumps([
+                    {"step": "Offer Letter Signed", "done": True},
+                    {"step": "ID & PAN Verification", "done": False},
+                    {"step": "Payroll & Bank Setup", "done": False},
+                    {"step": "Figma & Workspace Access", "done": False},
+                ]),
+                created_by="FounderOS Hiring Agent",
+            ),
+            OnboardingRecord(
+                employee_name="Sneha Reddy",
+                email="sneha.reddy@mano.ai",
+                role="CTO",
+                department="Engineering",
+                joining_date="2025-01-20",
+                status="completed",
+                checklist=json.dumps([
+                    {"step": "Offer Letter Signed", "done": True},
+                    {"step": "ID & PAN Verification", "done": True},
+                    {"step": "Payroll & Bank Setup", "done": True},
+                    {"step": "Cloud & Admin Provisioning", "done": True},
+                ]),
+                created_by="HR Portal",
+            ),
+        ]
+        session.add_all(default_onboarding)
+        session.commit()

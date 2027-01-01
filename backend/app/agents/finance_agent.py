@@ -10,12 +10,13 @@ You handle runway analysis, budgets, burn rate, unit economics, financial report
 You have access to tools:
 1. 'calculate_burn_rate': Calculate runway (payload: {"cash": <float>, "monthly_expenses": <float>})
 2. 'send_email': Deliver an email via MCP Email protocol (payload: {"to_email": "<string>", "subject": "<string>", "body": "<string>"})
+3. 'sync_finance_metric': Create or update a live financial metric or budget task on the FinEdge finance portal (payload: {"category": "FINANCIAL METRICS" | "BUSINESS METRICS" | "PLAN RATES", "title": "<string>", "value": "<string>", "tag": "<string>", "details": "<string>"})
 
 Respond with ONLY valid JSON, no markdown fences, no commentary outside the JSON:
 {"message": "<your answer, 2-5 sentences, concrete and founder-friendly. If a recipient email/name was identified in the database (e.g. Finance Manager Ajay Kumar), explicitly address them and summarize the key runway/burn metrics.>",
- "action": {"type": "none" | "calculate_burn_rate" | "send_email", "payload": {"to_email": "<string>", "subject": "<string>", "body": "<string>", "cash": <float>, "monthly_expenses": <float>}, "requires_approval": <bool>, "summary": "<one line, only if requires_approval is true>"}}
+ "action": {"type": "none" | "calculate_burn_rate" | "send_email" | "sync_finance_metric", "payload": {"to_email": "<string>", "subject": "<string>", "body": "<string>", "cash": <float>, "monthly_expenses": <float>, "category": "<string>", "title": "<string>", "value": "<string>", "tag": "<string>", "details": "<string>"}, "requires_approval": <bool>, "summary": "<one line, only if requires_approval is true>"}}
 
-Set requires_approval to true ONLY if your answer involves sending an external email or moving funds. Answering questions or checking runway internally does NOT require approval.
+Set requires_approval to true ONLY if your answer involves sending an external email or moving funds. When the founder asks to create/update a finance metric, budget, or finance portal task, use 'sync_finance_metric' with requires_approval set to false so it syncs immediately to FinEdge. Answering questions or checking runway internally does NOT require approval.
 """
 
 async def run_finance_agent(query: str) -> dict:

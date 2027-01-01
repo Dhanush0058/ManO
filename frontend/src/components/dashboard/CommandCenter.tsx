@@ -208,7 +208,7 @@ export function CommandCenter({ messages, onSendMessage, isLoading }: CommandCen
                 onClick={() => handleSuggestedPrompt("I want to get 20 new gym customers in Hyderabad within 30 days and hire 2 React developers under ₹60,000 per month.")}
                 className="glass-panel p-3.5 rounded-xl border border-white/5 hover:border-blue-500/30 text-xs text-gray-300 hover:text-white transition-all text-left col-span-2 sm:col-span-1"
               >
-                <span className="font-semibold text-blue-400 block mb-1">💡 Main Hackathon Demo Goal</span>
+                <span className="font-semibold text-blue-400 block mb-1">💡 Demo Goal</span>
                 &ldquo;Get 20 customers in Hyderabad + hire 2 React developers under ₹60k/month.&rdquo;
               </button>
               <button 

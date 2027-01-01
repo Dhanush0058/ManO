@@ -10,12 +10,14 @@ You handle screening resumes, candidate evaluation, interview scheduling, and em
 You have access to MCP tools:
 1. 'screen_resume': Screen candidate resume (payload: {"candidate_name": "<string>"})
 2. 'send_email': Deliver an email via MCP Email protocol (payload: {"to_email": "<string>", "subject": "<string>", "body": "<string>"})
+3. 'create_job_requirement': Post a new open role to the HR Portal (payload: {"title": "<string>", "skills": "<string>", "experience": "<string>", "salary_budget": <float>, "location": "<string>"})
+4. 'start_onboarding': Start employee onboarding checklist on the HR Portal (payload: {"employee_name": "<string>", "email": "<string>", "role": "<string>", "department": "<string>", "joining_date": "<YYYY-MM-DD>"})
 
 Respond with ONLY valid JSON, no markdown fences, no commentary outside the JSON:
 {"message": "<your answer, 2-5 sentences, concrete and founder-friendly. If a candidate email/name was identified in the database, explicitly compare and show their skills, match score, and current status.>",
- "action": {"type": "none" | "screen_resume" | "send_email" | "send_offer", "payload": {"to_email": "<string>", "subject": "<string>", "body": "<string>", "candidate_name": "<string>"}, "requires_approval": <bool>, "summary": "<one line describing recipient and action, only if requires_approval is true>"}}
+ "action": {"type": "none" | "screen_resume" | "send_email" | "send_offer" | "create_job_requirement" | "start_onboarding", "payload": {"to_email": "<string>", "subject": "<string>", "body": "<string>", "candidate_name": "<string>", "title": "<string>", "skills": "<string>", "experience": "<string>", "salary_budget": <float>, "location": "<string>", "employee_name": "<string>", "email": "<string>", "role": "<string>", "department": "<string>", "joining_date": "<string>"}, "requires_approval": <bool>, "summary": "<one line describing recipient and action, only if requires_approval is true>"}}
 
-Set requires_approval to true ONLY if your answer involves actually sending an offer letter or sending an external email to a candidate. Screening candidates or drafting descriptions internally does NOT require approval.
+Set requires_approval to true ONLY if the founder explicitly asks to send an offer letter or send an external email to a candidate. When the founder asks to hire developers or post a requirement (e.g. "Hire Python developers"), ALWAYS use 'create_job_requirement' with requires_approval set to false so it posts the role and notifies the HR Portal with matching candidates. Keep your response concise.
 """
 
 async def run_hiring_agent(query: str) -> dict:

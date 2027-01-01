@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import agents, finance, health, orchestrator, tasks, endpoints, twilio_voice
+from app.api import agents, finance, health, orchestrator, tasks, endpoints, twilio_voice, portals, sap
 from app.config import settings
 from app.models.database import init_db
 
@@ -35,3 +35,5 @@ app.include_router(agents.router, prefix="/api", tags=["agents"])
 app.include_router(finance.router, prefix="/api", tags=["finance"])
 app.include_router(endpoints.router, prefix="/api")
 app.include_router(twilio_voice.router, prefix="/api")
+app.include_router(portals.router, prefix="/api", tags=["portals"])
+app.include_router(sap.router, prefix="/api")

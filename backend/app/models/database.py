@@ -163,6 +163,58 @@ class AuditLogEntry(Base):
     status = Column(String(50), default="success")
 
 
+class MarketingPlan(Base):
+    __tablename__ = "marketing_plans"
+
+    plan_id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(255), nullable=False)
+    category = Column(String(100), default="GROWTH CAMPAIGN")
+    timeline = Column(String(100), default="Next 2 Weeks")
+    status = Column(String(50), default="active")  # active | in_progress | planned
+    summary = Column(Text, nullable=False)
+    steps = Column(Text, default="[]")  # JSON-encoded list of next-step strings
+    created_by = Column(String(100), default="GTM Agent")
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class FinanceMetric(Base):
+    __tablename__ = "finance_metrics"
+
+    metric_id = Column(Integer, primary_key=True, index=True)
+    category = Column(String(100), nullable=False)  # FINANCIAL METRICS | BUSINESS METRICS | PLAN RATES
+    title = Column(String(255), nullable=False)
+    value = Column(String(100), nullable=False)
+    tag = Column(String(100), default="Live FounderOS")
+    details = Column(Text, default="")
+    updated_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class OnboardingRecord(Base):
+    __tablename__ = "onboarding_records"
+
+    onboarding_id = Column(Integer, primary_key=True, index=True)
+    employee_name = Column(String(255), nullable=False)
+    email = Column(String(255), nullable=False)
+    role = Column(String(100), nullable=False)
+    department = Column(String(100), default="Engineering")
+    joining_date = Column(String(50), default="2026-01-15")
+    status = Column(String(50), default="in_progress")  # pending | in_progress | completed
+    checklist = Column(Text, default="[]")  # JSON list of {"step": str, "done": bool}
+    created_by = Column(String(100), default="HR Portal")
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class HRNotification(Base):
+    __tablename__ = "hr_notifications"
+
+    notification_id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(255), nullable=False)
+    message = Column(Text, nullable=False)
+    skill_filter = Column(String(100), default="")
+    is_read = Column(Integer, default=0)  # 0 = unread, 1 = read
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
 def init_db() -> None:
     Base.metadata.create_all(bind=engine)
     session = SessionLocal()
@@ -170,6 +222,8 @@ def init_db() -> None:
         if session.query(Company).count() == 0:
             from app.models.seed import seed_demo_company
             seed_demo_company(session)
+        from app.models.seed import seed_portal_defaults
+        seed_portal_defaults(session)
     except Exception as e:
         print(f"Database seed check skipped/failed: {e}")
     finally:

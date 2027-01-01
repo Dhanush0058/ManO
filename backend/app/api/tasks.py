@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.agents.tools import execute_tool
 from app.models.database import Approval, AuditLogEntry, get_session, utcnow
 from app.models.schemas import ApprovalOut
+from app.services.sap_connector import build_purchase_order_payload
 
 router = APIRouter()
 
@@ -55,12 +56,13 @@ async def approve_task(task_id: int, session: Session = Depends(get_session)):
     approval.status = "executed"
     approval.result = result
     approval.resolved_at = utcnow()
+    sap_po_payload = build_purchase_order_payload(approval)
     session.add(
         AuditLogEntry(
             agent="Orchestrator",
             action="approve",
             input=f"Approve task ID {task_id}",
-            output=f"Approved '{approval.action}' ({approval.agent}) — {result}",
+            output=f"Approved '{approval.action}' ({approval.agent}) — {result} | SAP PurchaseOrder synced: {sap_po_payload['HeaderNote']}",
             status="success",
             timestamp=utcnow(),
         )

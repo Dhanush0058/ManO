@@ -25,7 +25,7 @@ interface OutboundCallRecord {
 }
 
 export function TwilioVoicePanel() {
-  const [selectedContact, setSelectedContact] = useState<'dhanush' | 'ajay' | 'rahul' | 'custom'>('dhanush');
+  const [selectedContact, setSelectedContact] = useState<'dhanush' | 'ajay' | 'rahul' | 'prashanth' | 'custom'>('dhanush');
   const [outboundPhone, setOutboundPhone] = useState('+919515598007');
   const [recipientName, setRecipientName] = useState('Dhanush (Founder / CEO)');
   const [outboundTopic, setOutboundTopic] = useState('Startup Runway and Cash Burn Update');
@@ -51,7 +51,7 @@ export function TwilioVoicePanel() {
   const { isSpeaking, speak, stop: stopSpeaking } = useTextToSpeech();
 
   // Contact preset selection
-  const handleSelectContact = (key: 'dhanush' | 'ajay' | 'rahul' | 'custom') => {
+  const handleSelectContact = (key: 'dhanush' | 'ajay' | 'rahul' | 'prashanth' | 'custom') => {
     setSelectedContact(key);
     if (key === 'dhanush') {
       setOutboundPhone('+919515598007');
@@ -62,6 +62,9 @@ export function TwilioVoicePanel() {
     } else if (key === 'rahul') {
       setOutboundPhone('+918886544423');
       setRecipientName('Rahul Sharma (Hiring Manager)');
+    } else if (key === 'prashanth') {
+      setOutboundPhone('+918374819655');
+      setRecipientName('Prashanth (Team Member)');
     } else {
       setOutboundPhone('+91');
       setRecipientName('External Contact');
@@ -169,9 +172,6 @@ export function TwilioVoicePanel() {
                 <Radio className="w-4 h-4 text-blue-400" />
                 <h3 className="text-sm font-bold text-white">Place Outbound AI Call</h3>
               </div>
-              <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full font-semibold">
-                Twilio Cloud Active
-              </span>
             </div>
 
             {/* Quick Contact Presets */}
@@ -179,7 +179,7 @@ export function TwilioVoicePanel() {
               <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
                 Select Target Recipient
               </label>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleSelectContact('dhanush')}
@@ -229,6 +229,23 @@ export function TwilioVoicePanel() {
                   </div>
                   <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 8886544423</span>
                   <span className="text-[9px] text-purple-600 font-semibold">Hiring Manager</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectContact('prashanth')}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    selectedContact === 'prashanth'
+                      ? 'bg-blue-600/15 border-blue-500/40 shadow-md shadow-blue-600/10'
+                      : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-bold block truncate" style={{ color: '#111827' }}>Prashanth</span>
+                    <Phone className="w-3.5 h-3.5 text-orange-500 flex-shrink-0" />
+                  </div>
+                  <span className="text-[10px] font-medium block truncate" style={{ color: '#4b5563' }}>+91 8374819655</span>
+                  <span className="text-[9px] text-orange-600 font-semibold">Team Line</span>
                 </button>
 
                 <button

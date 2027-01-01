@@ -163,12 +163,14 @@ async def call_llm_ollama(system: str, user: str, max_tokens: int = 1024) -> str
         "model": settings.ollama_model,
         "prompt": prompt,
         "stream": False,
+        "keep_alive": "30m",
         "options": {
-            "num_predict": max_tokens,
-            "temperature": 0.7,
+            "num_predict": min(max_tokens, 320),
+            "num_ctx": 2048,
+            "temperature": 0.3,
         }
     }
-    async with httpx.AsyncClient(timeout=30.0) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(45.0, connect=2.0)) as client:
         resp = await client.post(url, json=payload)
         resp.raise_for_status()
         data = resp.json()
@@ -183,8 +185,8 @@ async def call_llm(system: str, user: str, max_tokens: int = 1024) -> str:
     """
     primary = settings.llm_provider
     
-    # Establish priority list
-    providers = ["gemini", "groq", "ollama", "openai", "openrouter", "nvidia"]
+    # Establish priority list (Ollama -> Groq immediate fallback, then remaining cloud providers)
+    providers = ["ollama", "groq", "gemini", "openai", "openrouter", "nvidia"]
     if primary in providers:
         # Move primary to the front of the list
         providers.remove(primary)
@@ -225,7 +227,7 @@ async def call_llm(system: str, user: str, max_tokens: int = 1024) -> str:
             elif provider == "nvidia":
                 return await call_llm_nvidia(system, user, max_tokens)
         except Exception as e:
-            print(f"[LLMRouter Warning] Provider {provider.upper()} failed: {e}")
+            print(f"[LLMRouter Warning] Provider {provider.upper()} failed: {type(e).__name__}: {e}")
             last_error = e
 
     # If we exited the loop, all configured providers failed
@@ -259,10 +261,18 @@ def parse_json_response(raw: str) -> Dict[str, Any]:
 
 def parse_agent_json(raw: str, agent_name: str) -> Dict[str, Any]:
     data = parse_json_response(raw)
+    msg = data.get("message")
+    if not msg:
+        m = re.search(r'"message"\s*:\s*"((?:[^"\\]|\\.)*)"', raw)
+        if m:
+            try:
+                msg = json.loads(f'"{m.group(1)}"')
+            except Exception:
+                msg = m.group(1)
 
     return {
         "agent_name": agent_name,
-        "message": data.get("message") or raw.strip() or "(no response)",
+        "message": msg or raw.strip() or "(no response)",
         "action": data.get("action") or {
             "type": "none",
             "requires_approval": False,

@@ -225,6 +225,7 @@ async def trigger_outbound_call(payload: OutboundCallRequest, session: Session =
             "+919347249697": "+17372583742",
             "+917730838447": "+17372508034",
             "+919515598007": "+17372508034",
+            "+918374819655": "+17372508034",
         }
         clean_to = payload.to_phone.replace(" ", "").replace("-", "")
         caller_id = trial_pairs.get(clean_to, settings.twilio_phone_number)

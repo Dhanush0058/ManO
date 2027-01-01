@@ -67,13 +67,13 @@ async def classify_node(state: OrchestratorState) -> OrchestratorState:
     # 1. Instant keyword routing check to avoid multiple LLM calls and reduce latency
     q = state["query"].lower()
     agents = []
-    if any(w in q for w in ["runway", "burn", "budget", "finance", "money", "afford", "cash", "bank", "revenue", "spend"]):
+    if any(w in q for w in ["runway", "burn", "budget", "finance", "finedge", "money", "afford", "cash", "bank", "revenue", "spend", "surplus", "tax", "metric"]):
         agents.append("finance")
-    if any(w in q for w in ["hire", "recruiting", "recruit", "candidate", "developer", "resume", "job", "hired", "salary", "employee"]):
+    if any(w in q for w in ["hire", "hiring", "recruiting", "recruit", "candidate", "developer", "resume", "job", "hired", "salary", "employee", "onboard", "onboarding", "requirement", "opening"]):
         agents.append("hiring")
     if any(w in q for w in ["nda", "contract", "agreement", "legal", "compliance", "policy", "sign", "lawsuit"]):
         agents.append("legal")
-    if any(w in q for w in ["gtm", "market", "sales", "leads", "customer", "customer acquisition", "pipeline", "deal"]):
+    if any(w in q for w in ["gtm", "market", "marketing", "growthx", "campaign", "promote", "reels", "social", "outreach", "sales", "leads", "customer", "pipeline", "deal"]):
         agents.append("gtm")
     
     if agents:

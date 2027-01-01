@@ -43,6 +43,32 @@ def _resolve_email_targets(session: Session, query: str) -> list[str]:
                 seen_emails.add(email_val)
                 resolved.append(email_val)
 
+    if resolved:
+        return resolved
+
+    from app.models.database import Employee
+    q_lower = query.lower()
+    role_dept_map = [
+        ("hr", "Hiring"),
+        ("hiring", "Hiring"),
+        ("talent", "Hiring"),
+        ("finance", "Finance"),
+        ("treasury", "Finance"),
+        ("legal", "Legal"),
+        ("counsel", "Legal"),
+        ("gtm", "GTM"),
+        ("sales", "GTM"),
+        ("cto", "Engineering"),
+    ]
+    for keyword, dept in role_dept_map:
+        if keyword in q_lower:
+            emp = session.query(Employee).filter(Employee.department.ilike(f"%{dept}%")).first()
+            if emp and emp.email:
+                email_val = emp.email.lower()
+                if email_val not in seen_emails:
+                    seen_emails.add(email_val)
+                    resolved.append(email_val)
+
     return resolved
 
 @router.post("/orchestrator/query", response_model=OrchestratorResponse)
@@ -58,21 +84,40 @@ async def query_orchestrator(payload: QueryRequest, session: Session = Depends(g
         raise HTTPException(status_code=500, detail=f"Orchestrator failed: {exc}") from exc
 
     pending: list[Approval] = []
+    has_explicit_email_action = any((r.get("action") or {}).get("type") == "send_email" for r in state["agent_responses"])
+    sent_fallback_email = False
+
     for resp in state["agent_responses"]:
         action = resp.get("action") or {}
         act_type = action.get("type", "none")
         
-        # Execute MCP Email tool if action is send_email or if prompt commands sending an email
+        # Execute MCP Email tool if action is send_email or (once) if prompt explicitly commands sending an email
         was_executed_directly = False
-        if act_type == "send_email" or (any(w in payload.query.lower() for w in ["email", "mail"]) and "send" in payload.query.lower()):
+        wants_email_send = any(w in payload.query.lower() for w in ["email", "mail"]) and "send" in payload.query.lower()
+        should_send_email = act_type == "send_email" or (wants_email_send and not has_explicit_email_action and not sent_fallback_email)
+        if should_send_email:
             email_payload = dict(action.get("payload", {}))
-            if not email_payload.get("to_email"):
+            raw_to = (email_payload.get("to_email") or "").strip().lower()
+            is_placeholder = (
+                not raw_to
+                or raw_to == "recipient@example.com"
+                or raw_to.endswith("@company.com")
+                or raw_to.endswith("@example.com")
+                or raw_to.endswith("@domain.com")
+            )
+            if is_placeholder:
                 resolved = _resolve_email_targets(session, payload.query)
 
                 if resolved:
                     email_payload["to_email"] = ", ".join(resolved)
                 else:
-                    email_payload["to_email"] = "recipient@example.com"
+                    email_payload["to_email"] = ""
+
+            if not email_payload.get("to_email"):
+                resp["message"] = f"{resp['message']}\n\n⚠️ Could not resolve a recipient email address from your query."
+                continue
+
+            sent_fallback_email = True
             if not email_payload.get("subject") or not email_payload.get("body"):
                 email_prompt = (
                     f"You are the FounderOS executive assistant writing an email on behalf of the startup founder.\n"
@@ -110,7 +155,10 @@ async def query_orchestrator(payload: QueryRequest, session: Session = Depends(g
                 recip_info = f"{entity.get('name', 'Contact')} [{entity.get('match_type', 'Recipient')}]" if entity.get("found") else email_payload["to_email"]
                 resp["message"] = f"✅ Email has been sent to {recip_info} ({email_payload['to_email']})."
             was_executed_directly = True
-        elif act_type in ["place_voice_call", "trigger_call", "call_phone"] or ("call" in payload.query.lower() and any(c.isdigit() for c in payload.query)):
+        elif act_type in ["place_voice_call", "trigger_call", "call_phone"] or (
+            __import__("re").search(r"\bcall\b", payload.query.lower())
+            and __import__("re").search(r"\+?\d{10,12}", payload.query)
+        ):
             call_payload = dict(action.get("payload", {}))
             import re
             digits = re.findall(r'\+?\d{10,12}', payload.query)
@@ -126,6 +174,32 @@ async def query_orchestrator(payload: QueryRequest, session: Session = Depends(g
 
             mcp_call_res = await execute_tool("place_voice_call", call_payload)
             resp["message"] = f"📞 Outbound AI Voice Call initiated to {call_payload['to_phone']} (Topic: {call_payload['topic']})."
+            was_executed_directly = True
+        elif act_type == "create_marketing_plan":
+            plan_payload = dict(action.get("payload", {}))
+            sync_res = await execute_tool("create_marketing_plan", plan_payload)
+            resp["message"] = f"{resp['message']}\n\n✅ {sync_res}"
+            was_executed_directly = True
+        elif act_type == "sync_finance_metric":
+            fin_payload = dict(action.get("payload", {}))
+            sync_res = await execute_tool("sync_finance_metric", fin_payload)
+            resp["message"] = f"{resp['message']}\n\n✅ {sync_res}"
+            was_executed_directly = True
+        elif act_type in ["create_job_requirement", "start_onboarding"] or (
+            resp.get("agent_name") == "Hiring Agent"
+            and any(w in payload.query.lower() for w in ["hire", "requirement", "opening"])
+            and not wants_email_send
+        ):
+            hr_payload = dict(action.get("payload", {}))
+            if act_type not in ["create_job_requirement", "start_onboarding"]:
+                act_type = "create_job_requirement"
+                hr_payload.setdefault("title", payload.query.strip()[:80])
+                for kw in ["Python", "React", "FastAPI", "Node", "TypeScript", "AWS"]:
+                    if kw.lower() in payload.query.lower():
+                        hr_payload.setdefault("skills", kw)
+                        break
+            sync_res = await execute_tool(act_type, hr_payload)
+            resp["message"] = f"{resp['message']}\n\n✅ {sync_res}"
             was_executed_directly = True
 
         session.add(

@@ -8,9 +8,9 @@ class Settings:
 
     # ---------- Ollama (Local) ----------
     ollama_url: str = os.getenv("OLLAMA_URL", "http://localhost:11434").strip()
-    ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b").strip()
+    ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen2.5:3b").strip()
     # ---------- LLM Provider ----------
-    llm_provider: str = os.getenv("LLM_PROVIDER", "gemini").lower()
+    llm_provider: str = os.getenv("LLM_PROVIDER", "ollama").lower()
 
     # ---------- Gemini ----------
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
@@ -43,7 +43,7 @@ class Settings:
         o.strip()
         for o in os.getenv(
             "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175,http://localhost:5176,http://127.0.0.1:5176,http://localhost:8000,http://127.0.0.1:8000",
         ).split(",")
     ]
 
@@ -53,6 +53,11 @@ class Settings:
     twilio_phone_number: str = os.getenv("TWILIO_PHONE_NUMBER", "").strip()
     twilio_webhook_base_url: str = os.getenv("TWILIO_WEBHOOK_BASE_URL", "http://localhost:8000").strip()
     twilio_twiml_url: str = os.getenv("TWILIO_TWIML_URL", "https://demo.twilio.com/docs/voice.xml").strip()
+
+    # ---------- SAP S/4HANA Cloud / OData ERP ----------
+    sap_base_url: str = os.getenv("SAP_BASE_URL", "").strip().rstrip("/")
+    sap_api_key: str = os.getenv("SAP_API_KEY", "").strip()
+    sap_company_code: str = os.getenv("SAP_COMPANY_CODE", "1000").strip()
 
 
 settings = Settings()
